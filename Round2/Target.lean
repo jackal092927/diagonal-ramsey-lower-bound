@@ -1,8 +1,12 @@
-import Round2.Graph
-import Round2.Discount
-import Mathlib.Topology.Instances.EReal.Lemmas
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Topology.Order.LiminfLimsup
+module
+
+public import Round2.Graph
+public import Round2.Discount
+public import Mathlib.Topology.Instances.EReal.Lemmas
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Topology.Order.LiminfLimsup
+
+@[expose] public section
 
 namespace Round2
 open Real Filter Topology

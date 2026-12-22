@@ -1,4 +1,8 @@
-import Round2.Reduction
+module
+
+public import Round2.Reduction
+
+@[expose] public section
 
 namespace Round2.Standard
 open Real Filter Topology Finset

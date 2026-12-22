@@ -1,4 +1,8 @@
-import Round2.CliqueLinks
+module
+
+public import Round2.CliqueLinks
+
+@[expose] public section
 
 namespace Round2
 open Finset Real Filter

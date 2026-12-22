@@ -1,4 +1,8 @@
-import Round2.Tilt
+module
+
+public import Round2.Tilt
+
+@[expose] public section
 
 namespace Round2.Rule
 open Finset

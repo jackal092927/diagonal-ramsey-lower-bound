@@ -1,4 +1,8 @@
-import Round2.Groups
+module
+
+public import Round2.Groups
+
+@[expose] public section
 
 namespace Round2
 open MeasureTheory ProbabilityTheory Finset

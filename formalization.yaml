@@ -1,0 +1,273 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A diagonal Ramsey lower bound with a larger constant term"
+  description: >-
+    Let R(k) = R(k, k) be the least n such that every simple graph on n vertices
+    has a clique or an independent set of size k. All logarithms are natural.
+    This Lean 4 formalization with Mathlib proves that for all sufficiently large
+    k, R(k) > (sqrt 2 / e) 2^(k/2) (k + (1/2) log k + (1/2) log(2 pi) - 2 +
+    log(17/40)), and gives for each such k an explicit graph on the floor of the
+    right-hand side vertices with no clique and no independent set of size k. The
+    same holds with log x in place of log(17/40) for every fixed x with
+    0 < x < xi, where xi is the unique zero in (0, 1) of
+    log x + x B(x) + (1 - x) C(x), with C(x) = int_0^1 exp(-x t) dt and
+    B(x) = int_0^1 C(x t) dt; it is proved that
+    0.42661715923688 < xi < 0.42661715923689. Consequently, in the extended
+    reals, liminf_k (e R(k) / (sqrt 2 2^(k/2)) - k - (1/2) log k) >=
+    (1/2) log(2 pi) - 2 + log xi = -1.93292972.... Spencer's 1975 bound
+    R(k) >= (sqrt 2 / e + o(1)) k 2^(k/2) has no second-order terms; Gu's
+    December 2026 preprint obtained the constant (1/2) log(2 pi) - 3 in the same
+    normalization, and the present bound raises it by 1 + log xi = 0.14813....
+    The exponential base sqrt 2 and the coefficient of log k are unchanged. The
+    proof adapts Gu's use of the Kozik-Shabanov recolouring method; the new parts
+    are a stopping rule that counts repeated random labels on the links of a
+    recolouring tree, the replacement of whole branches by single cliques, and a
+    joint estimate for the absence of all such replacements. The whole argument,
+    from the definition of R(k) through simple graphs to the final inequalities, is
+    checked by Lean's kernel and depends only on propext, Classical.choice and
+    Quot.sound.
+  authors:
+    - "Cheng Xin"
+  license: "MIT"
+  responsible_maintainers:
+    - "Cheng Xin"
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05C55"
+    - "05D10"
+
+sources:
+  - title: "Upper and lower bounds for diagonal Ramsey numbers"
+    authors:
+      - "Qiyuan (Alex) Gu"
+    id: "doi:10.5281/zenodo.25225278"
+    type: "paper"
+    location: "https://doi.org/10.5281/zenodo.25225278"
+    relationship: "adapts"
+    note: >-
+      Preprint, 15 December 2026, not peer reviewed. Gu adapts the Kozik-Shabanov
+      recolouring method to the cliques of K_n and proves
+      R(k) > (sqrt 2 / e) 2^(k/2) (k + (1/2) log k + (1/2) log(2 pi) - 3 - eps)
+      for every fixed eps > 0 and all large k. This formalization adapts and
+      extends that argument: it reuses the recolouring reduction (a random
+      colouring with random edge weights, recoloured along the lightest free edge
+      of a monochromatic clique, with failure witnessed by a tree of overlapping
+      cliques), the clique overlap estimates and the degree normalization. The
+      stopping rule on repeated labels, the replacement of branches by single
+      cliques and the joint estimate for the absence of all replacements are new
+      here, and they raise the additive constant by 1 + log xi. Gu's preprint is
+      not formalized separately; the Lean proof is self-contained apart from
+      Mathlib.
+    author_endorsement: "not-contacted"
+  - title: "Improved algorithms for colorings of simple hypergraphs and applications"
+    authors:
+      - "Jakub Kozik"
+      - "Dmitry Shabanov"
+    id: "arXiv:1409.6921"
+    type: "paper"
+    location: "https://arxiv.org/abs/1409.6921"
+    relationship: "background"
+    note: >-
+      Source of the random recolouring method for colourings of simple
+      hypergraphs that Gu adapted to the cliques of K_n. Used here only through
+      Gu's adaptation.
+    author_endorsement: "not-contacted"
+  - title: "Ramsey's theorem - a new lower bound"
+    authors:
+      - "Joel Spencer"
+    id: "doi:10.1016/0097-3165(75)90071-0"
+    type: "paper"
+    location: "https://doi.org/10.1016/0097-3165(75)90071-0"
+    relationship: "background"
+    note: >-
+      J. Combin. Theory Ser. A 18 (1975), 108-115. The local-lemma bound
+      R(k) >= (sqrt 2 / e + o(1)) k 2^(k/2), whose leading term the results here
+      share. Cited for context only.
+    author_endorsement: "n/a"
+
+status:
+  scope: >-
+    The library Round2 (126 modules, about 12,600 lines) proves everything from
+    the definition of R(k) through simple graphs to the final inequalities: the
+    recolouring reduction, the tree and clique-overlap estimates, the probability
+    and integral estimates, the asymptotic analysis, and a certified decimal
+    enclosure of xi. Solution.lean derives each Challenge statement from the final
+    theorems of Round2 (Round2/Ramsey.lean). The counts below exclude the
+    deliberate sorry placeholders in Challenge.lean. CheckTargets.lean,
+    Audit.lean and checks/Trace.lean are optional audit scripts (expanded
+    statement checks, a transitive axiom check over all project declarations, and
+    a dependency matrix); they are not part of the compared development.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "DiagonalRamseyLower.R_isLeast"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "DiagonalRamseyLower.xi_exists_unique"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "DiagonalRamseyLower.xi_bounds"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "DiagonalRamseyLower.family_condition_iff"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "DiagonalRamseyLower.diagonal_ramsey_fixed"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "DiagonalRamseyLower.diagonal_ramsey_fixed_R"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "DiagonalRamseyLower.diagonal_ramsey_family"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "DiagonalRamseyLower.diagonal_ramsey_family_R"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+    - declaration: "DiagonalRamseyLower.diagonal_ramsey_liminf"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+      comparator_config: "comparator.json"
+
+alignment:
+  namespace: "DiagonalRamseyLower"
+  notation: >-
+    Throughout, N(x, k) = (sqrt 2 / e) 2^(k/2) (k + (1/2) log k + (1/2) log(2 pi)
+    - 2 + log x), C(x) = int_0^1 exp(-x t) dt, B(x) = int_0^1 C(x t) dt =
+    int_0^1 int_0^1 exp(-x t u) du dt, and F(x) = log x + x B(x) + (1 - x) C(x).
+    In Lean, F(x) is written out with interval integrals, and 2^(k/2) is the real
+    power with exponent k/2. "For all sufficiently large k" is written
+    "exists K, for all k >= K". The companion paper is paper/main.pdf in this
+    repository.
+  statements:
+    - source: "Definition of R(k, k) (paper, Introduction)"
+      lean: "DiagonalRamseyLower.R, DiagonalRamseyLower.R_isLeast"
+      module: "Challenge.lean"
+      status: "proved"
+      note: >-
+        R k is the infimum of the set of n such that no graph G on Fin n has both
+        G and its complement free of k-cliques, that is, such that every graph on
+        n vertices has a k-clique or an independent k-set. R_isLeast proves that
+        R k is the least element of this set; in particular the set is nonempty
+        (Ramsey's theorem), so the convention sInf of the empty set = 0 never
+        applies. Solution.lean proves R k = Round2.R k, where Round2.R is defined
+        with Nat.find in Round2/Graph.lean.
+    - source: "Theorem 2 of the paper: existence, uniqueness and location of xi"
+      lean: "DiagonalRamseyLower.xi_exists_unique, DiagonalRamseyLower.xi_bounds"
+      module: "Challenge.lean"
+      status: "proved"
+      note: >-
+        xi_exists_unique: F has exactly one zero in the open interval (0, 1).
+        xi_bounds: any zero of F in (0, 1) lies strictly between 0.42661715923688
+        and 0.42661715923689. The Challenge does not name xi as a constant; the
+        statements that involve xi quantify over a zero of F in (0, 1), which is
+        unique by xi_exists_unique.
+    - source: "Theorem 2 of the paper: the range 0 < x < xi"
+      lean: "DiagonalRamseyLower.family_condition_iff"
+      module: "Challenge.lean"
+      status: "proved"
+      note: >-
+        For x > 0, F(x) < 0 holds exactly when x < xi. The family theorems use the
+        hypotheses 0 < x and F(x) < 0, which this theorem identifies with
+        0 < x < xi.
+    - source: "Theorem 1 of the paper (fixed bound with log(17/40))"
+      lean: "DiagonalRamseyLower.diagonal_ramsey_fixed_R, DiagonalRamseyLower.diagonal_ramsey_fixed"
+      module: "Challenge.lean"
+      status: "proved"
+      note: >-
+        diagonal_ramsey_fixed_R: for all large k, N(17/40, k) < R k.
+        diagonal_ramsey_fixed: for all large k there is a simple graph G on
+        Fin (floor N(17/40, k)) with G.CliqueFree k and (complement G).CliqueFree k,
+        that is, a graph on floor N vertices with no clique and no independent set
+        of size k (the explicit-graph remark after Corollary 3 of the paper). Note
+        17/40 = 0.425 < xi.
+    - source: "Theorem 2 of the paper (the family)"
+      lean: "DiagonalRamseyLower.diagonal_ramsey_family_R, DiagonalRamseyLower.diagonal_ramsey_family"
+      module: "Challenge.lean"
+      status: "proved"
+      note: >-
+        For every real x with 0 < x and F(x) < 0 (equivalently 0 < x < xi), the
+        same two conclusions with log x in place of log(17/40). The threshold K
+        depends on x and is not effective.
+    - source: "Corollary 3 of the paper (liminf bound)"
+      lean: "DiagonalRamseyLower.diagonal_ramsey_liminf"
+      module: "Challenge.lean"
+      status: "proved"
+      note: >-
+        If xi is in (0, 1) and F(xi) = 0, then (1/2) log(2 pi) - 2 + log xi is at
+        most the liminf, along k -> infinity, of
+        e R(k) / (sqrt 2 2^(k/2)) - k - (1/2) log k. Both sides are taken in
+        Mathlib's extended reals EReal, so that the liminf is meaningful even if the
+        sequence were unbounded; the real-valued liminf of Mathlib is not used.
+
+fidelity:
+  divergences: >-
+    No known mismatch with the paper's statements. Presentation choices: R(k) is
+    the infimum of a set of natural numbers, with R_isLeast showing that the set
+    is nonempty and R(k) is its least element; xi is characterized as the zero of
+    F in (0, 1) rather than introduced as a named constant, and
+    xi_exists_unique shows that exactly one such zero exists; the family is stated
+    under 0 < x and F(x) < 0, shown equivalent to 0 < x < xi by
+    family_condition_iff; the liminf is taken in EReal. The thresholds "for all
+    sufficiently large k" are not effective. Natural-number floors use Nat.floor,
+    which agrees with the integer floor here because N(x, k) is positive for large
+    k. The results are lower bounds only.
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude (Anthropic)"
+        - "ChatGPT and Codex (OpenAI)"
+      tool_setup: >-
+        AI-assisted. Claude, ChatGPT and Codex were used as tools for literature
+        search, brainstorming, developing and checking the argument, writing and
+        repairing the Lean formalization, running builds, and drafting and editing,
+        under Cheng Xin's direction and review. In December 2026 a Claude agent,
+        directed by Cheng Xin, ported the library from Lean 4.29.1 and Mathlib
+        v4.29.1 to Lean v4.35.0 and Mathlib v4.35.0 (Lean module system, renamed
+        Mathlib lemmas and a few tactic repairs, with no change to any theorem
+        statement) and wrote Challenge.lean, Solution.lean, comparator.json and this
+        file.
+    - method: "manual"
+      tool_setup: >-
+        Cheng Xin determined the research direction, evaluated and revised all
+        AI-assisted material, and checked the formal statements against the
+        mathematics.
+  notes: >-
+    Costs, wall time and prompt logs were not recorded. The companion paper
+    (paper/main.pdf) contains the same AI disclosure.
+
+review:
+  status: "self-assessed"
+  notes: >-
+    No independent human review yet. Cheng Xin, the author and maintainer,
+    directed the work and reviewed the statements and the AI-assisted proofs.
+    Lean's kernel checks every proof; the axiom checks in CheckTargets.lean and
+    Audit.lean report only propext, Classical.choice and Quot.sound.

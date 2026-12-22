@@ -1,5 +1,9 @@
-import Round2.TwinGeometry
-import Round2.TwinScalar
+module
+
+public import Round2.TwinGeometry
+public import Round2.TwinScalar
+
+@[expose] public section
 
 namespace Round2.Edge
 open Finset Real

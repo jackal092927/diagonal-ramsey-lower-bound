@@ -1,5 +1,9 @@
-import Round2.Selection
-import Round2.Closure
+module
+
+public import Round2.Selection
+public import Round2.Closure
+
+@[expose] public section
 
 open Finset Real ProbabilityTheory MeasureTheory
 namespace Round2.Aux
@@ -65,7 +69,7 @@ theorem integrable (hs : 0 ≤ s.alpha) (μ : Measure (Data E)) [IsFiniteMeasure
   by_cases h : w ∈ d.localSet U W
   · rw [Set.indicator_of_mem h, Real.norm_of_nonneg
       (show 0 ≤ rebate s d.Q (d.amount s w) from prod_nonneg fun _ _ => (exp_pos _).le)]
-    exact prod_le_prod (fun _ _ => (exp_pos _).le) (fun i _ =>
+    exact prod_le_prod₀ (fun _ _ => (exp_pos _).le) (fun i _ =>
       exp_le_exp.mpr (sub_le_self _ (mul_nonneg hs (by unfold amount; positivity))))
   · rw [Set.indicator_of_notMem h, norm_zero]
     exact prod_nonneg fun _ _ => (exp_pos _).le

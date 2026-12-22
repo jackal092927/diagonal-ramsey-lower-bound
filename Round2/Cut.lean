@@ -1,5 +1,9 @@
-import Round2.Tree
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
+module
+
+public import Round2.Tree
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+
+@[expose] public section
 
 namespace Round2.Tree
 open Finset
@@ -9,7 +13,7 @@ variable {E : Type} [DecidableEq E] {t : Tree E} {r i j : ℕ}
 /-- Includes the branch root. -/
 inductive Below (t : Tree E) (r : ℕ) : ℕ → Prop
   | top : Below t r r
-  | step {j} : j ∈ t.nodes → j ≠ 0 → Below t r (t.parent j) → Below t r j
+  | step {j : ℕ} : j ∈ t.nodes → j ≠ 0 → Below t r (t.parent j) → Below t r j
 
 theorem Below.le (o : t.Occurs P w U W) (h : t.Below r i) : r ≤ i := by
   induction h with

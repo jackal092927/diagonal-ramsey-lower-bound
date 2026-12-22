@@ -1,7 +1,11 @@
-import Round2.Mass
-import Mathlib.MeasureTheory.Measure.Real
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Tactic.Positivity
+module
+
+public import Round2.Mass
+public import Mathlib.MeasureTheory.Measure.Real
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Tactic.Positivity
+
+@[expose] public section
 
 open MeasureTheory Finset Real
 noncomputable section

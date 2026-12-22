@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "DiagonalRamseyLower.R_isLeast",
+    "DiagonalRamseyLower.xi_exists_unique",
+    "DiagonalRamseyLower.xi_bounds",
+    "DiagonalRamseyLower.family_condition_iff",
+    "DiagonalRamseyLower.diagonal_ramsey_fixed",
+    "DiagonalRamseyLower.diagonal_ramsey_fixed_R",
+    "DiagonalRamseyLower.diagonal_ramsey_family",
+    "DiagonalRamseyLower.diagonal_ramsey_family_R",
+    "DiagonalRamseyLower.diagonal_ramsey_liminf"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

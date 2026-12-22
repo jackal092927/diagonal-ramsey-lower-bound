@@ -1,7 +1,11 @@
-import Round2.Alternatives
-import Mathlib.MeasureTheory.Constructions.Pi
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Mathlib.Probability.Distributions.Uniform
+module
+
+public import Round2.Alternatives
+public import Mathlib.MeasureTheory.Constructions.Pi
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import Mathlib.Probability.Distributions.Uniform
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory
 namespace Round2
@@ -43,8 +47,9 @@ def draw (E : Type) [Fintype E] (n : ℕ) : Measure (Data E) :=
   (Measure.pi fun _ : E => datumLaw n).map pack
 
 variable {n : ℕ} [NeZero n]
-instance draw_prob : IsProbabilityMeasure (draw E n) :=
-  Measure.isProbabilityMeasure_map pack_meas.aemeasurable
+instance draw_prob : IsProbabilityMeasure (draw E n) := by
+  unfold draw
+  infer_instance
 
 variable [DecidableEq E]
 

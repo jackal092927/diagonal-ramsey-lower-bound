@@ -1,4 +1,8 @@
-import Round2.Connected
+module
+
+public import Round2.Connected
+
+@[expose] public section
 
 namespace Round2.Rule
 open Finset

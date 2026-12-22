@@ -1,4 +1,8 @@
-import Round2.CatalogBounds
+module
+
+public import Round2.CatalogBounds
+
+@[expose] public section
 
 namespace Round2.Params
 open Finset Real Packet

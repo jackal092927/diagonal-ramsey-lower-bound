@@ -1,4 +1,8 @@
-import Round2.Packet
+module
+
+public import Round2.Packet
+
+@[expose] public section
 
 namespace Round2.Packet
 open Finset Real
@@ -64,7 +68,7 @@ theorem forest_all (A : Packet α) :
   have e := Finset.prod_add (fun a : α × ℝ => a.2) (fun _ => 1) A.rows
   simp only [prod_const_one,mul_one] at e
   rw [← e,mass,exp_sum]
-  exact prod_le_prod (fun a ha => add_nonneg (A.pos _ ha) zero_le_one)
+  exact prod_le_prod₀ (fun a ha => add_nonneg (A.pos _ ha) zero_le_one)
     (fun _ _ => Real.add_one_le_exp _)
 
 theorem forest_mass (A : Packet α) : (A.forest true).mass ≤ exp A.mass :=
@@ -104,7 +108,7 @@ theorem forest_pay {I : Type} {full : Bool} (s : Finset I) (f : I → α) (w : I
   refine (tab_pay T mem).weaken ?_
   unfold T
   rw [prod_image ig.injOn,← prod_attach s w]
-  exact prod_le_prod (fun i _ => hn _ i.property) fun i _ => (hg i).2.2
+  exact prod_le_prod₀ (fun i _ => hn _ i.property) fun i _ => (hg i).2.2
 
 end
 end Round2.Packet

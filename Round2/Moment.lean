@@ -1,4 +1,8 @@
-import Round2.FreeSubset
+module
+
+public import Round2.FreeSubset
+
+@[expose] public section
 
 namespace Round2.Rule
 open Finset MeasureTheory ProbabilityTheory Real

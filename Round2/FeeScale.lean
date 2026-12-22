@@ -1,4 +1,8 @@
-import Round2.PathCover
+module
+
+public import Round2.PathCover
+
+@[expose] public section
 
 namespace Round2.Params
 open Finset Packet Real

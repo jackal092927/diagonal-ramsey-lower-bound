@@ -1,4 +1,8 @@
-import Round2.Alternatives
+module
+
+public import Round2.Alternatives
+
+@[expose] public section
 open Finset MeasureTheory
 namespace Round2.Aux
 noncomputable section

@@ -1,4 +1,8 @@
-import Round2.MarkedEstimate
+module
+
+public import Round2.MarkedEstimate
+
+@[expose] public section
 
 namespace Round2
 open Finset Real

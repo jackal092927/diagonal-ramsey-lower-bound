@@ -1,5 +1,9 @@
-import Round2.Support
-import Round2.TreeTerm
+module
+
+public import Round2.Support
+public import Round2.TreeTerm
+
+@[expose] public section
 
 open Finset MeasureTheory ProbabilityTheory
 namespace Round2

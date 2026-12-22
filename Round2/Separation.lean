@@ -1,4 +1,8 @@
-import Round2.GraftCount
+module
+
+public import Round2.GraftCount
+
+@[expose] public section
 
 namespace Round2.Rule
 open Finset Tree

@@ -1,4 +1,8 @@
-import Round2.Stamps
+module
+
+public import Round2.Stamps
+
+@[expose] public section
 
 /-! A side branch carries its incoming variable. A path context carries the
 incoming link and tag of the current block, together with the data strictly

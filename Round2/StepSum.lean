@@ -1,4 +1,8 @@
-import Round2.StepPrice
+module
+
+public import Round2.StepPrice
+
+@[expose] public section
 
 namespace Round2.Params
 open Finset Rule

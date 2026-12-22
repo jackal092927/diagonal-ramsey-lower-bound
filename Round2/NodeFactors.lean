@@ -1,4 +1,8 @@
-import Round2.Density
+module
+
+public import Round2.Density
+
+@[expose] public section
 
 open Finset Real MeasureTheory ProbabilityTheory
 namespace Round2.Aux.Marking
@@ -53,7 +57,7 @@ theorem factor_le (d : Marking E) (ha : 0 ≤ s.alpha) (i : ℕ) (w : Data E) :
     d.factor s i w ≤ ∏ _ ∈ d.tree.group i ∩ d.Q, exp (s.alpha*s.tau) := by
   by_cases h : w ∈ d.accepts i
   · rw [factor,Set.indicator_of_mem h]
-    exact prod_le_prod (fun _ _ => (exp_pos _).le) (fun e _ =>
+    exact prod_le_prod₀ (fun _ _ => (exp_pos _).le) (fun e _ =>
       exp_le_exp.mpr (sub_le_self _ (mul_nonneg ha (by unfold amount; positivity))))
   · rw [factor,Set.indicator_of_notMem h]
     exact prod_nonneg fun _ _ => (exp_pos _).le
@@ -133,7 +137,7 @@ theorem integrated_factors (ha : 0 ≤ s.alpha) (o : d.tree.Occurs d.test z U W)
       (∏ i ∈ d.tree.nodes, ∏ _ ∈ d.tree.group i ∩ d.Q, exp (s.alpha*s.tau))
     filter_upwards with w
     rw [Real.norm_of_nonneg (hn w)]
-    exact prod_le_prod (fun i _ => factor_nonneg s d i w) (fun i _ => factor_le s d ha i w)
+    exact prod_le_prod₀ (fun i _ => factor_nonneg s d i w) (fun i _ => factor_le s d ha i w)
   have loc : Depends d.tree.support F := by
     intro x y a
     exact prod_congr rfl fun i h => hl i h (fun e he => a _

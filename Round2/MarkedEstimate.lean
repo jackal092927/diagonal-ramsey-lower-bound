@@ -1,5 +1,9 @@
-import Round2.PairTail
-import Round2.Parent
+module
+
+public import Round2.PairTail
+public import Round2.Parent
+
+@[expose] public section
 
 namespace Round2
 open Finset Filter Real

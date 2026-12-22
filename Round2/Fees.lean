@@ -1,5 +1,9 @@
-import Round2.Pieces
-import Round2.PathBound
+module
+
+public import Round2.Pieces
+public import Round2.PathBound
+
+@[expose] public section
 
 namespace Round2
 open Finset Packet Real MeasureTheory

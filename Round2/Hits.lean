@@ -1,4 +1,8 @@
-import Round2.Single
+module
+
+public import Round2.Single
+
+@[expose] public section
 
 namespace Round2.Params
 open Finset MeasureTheory ProbabilityTheory
@@ -21,7 +25,9 @@ theorem touch_count (b : u.Numeric) (W : Finset u.E) :
   refine (card_le_card sub).trans (card_biUnion_le_card_mul W J _ ?_)
   intro e _
   have := b.large
-  simpa only [Fintype.card_fin] using Edge.through e (show 2 ≤ u.k by omega)
+  have t := Edge.through e (show 2 ≤ u.k by omega)
+  rw [Fintype.card_fin] at t
+  exact t
 
 theorem pin_overlap (scenario : u.Scenario U W B pin) :
     ∑ S ∈ u.available U, Aux.multiple W S u.s.m ≤ Edge.overlapBound u.n u.k u.s.m := by

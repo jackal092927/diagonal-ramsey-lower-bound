@@ -1,4 +1,8 @@
-import Round2.Probability
+module
+
+public import Round2.Probability
+
+@[expose] public section
 
 namespace Round2.Aux
 open Finset MeasureTheory
@@ -139,7 +143,7 @@ theorem touch_mass (c : Counts K s ω) (hs : Slack s) (h : Valid K U (insert a B
     (s := b.event)) inside (I := a.supp) (fun v _ => local_mass c vb v)
   have eq : touch (system K) B a.supp = B \ R := by
     ext b
-    simp only [touch, system, mem_filter, mem_sdiff, R, retain, subset_sdiff]
+    simp only [touch, mem_filter, mem_sdiff, R, retain, subset_sdiff]
     exact ⟨fun h => ⟨h.1, fun k => h.2 k.2.2⟩, fun h => ⟨h.1,
       fun k => h.2 ⟨h.1, inside b h.1, k⟩⟩⟩
   have sub : R ⊆ B := filter_subset _ _

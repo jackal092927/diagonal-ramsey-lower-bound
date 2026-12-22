@@ -1,4 +1,8 @@
-import Round2.TreeTerm
+module
+
+public import Round2.TreeTerm
+
+@[expose] public section
 
 /-! Finite representatives for the minimization events. Tree fields outside
 the node set need not be encoded. Only equality to the tested tag matters. -/

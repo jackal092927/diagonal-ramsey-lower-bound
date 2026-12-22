@@ -1,4 +1,8 @@
-import Round2.TraceTests
+module
+
+public import Round2.TraceTests
+
+@[expose] public section
 
 namespace Round2
 open Finset

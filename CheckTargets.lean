@@ -1,4 +1,6 @@
-import Round2
+module
+
+public import Round2
 
 /-!
 Standalone statement checks. Each ascription is checked by Lean against

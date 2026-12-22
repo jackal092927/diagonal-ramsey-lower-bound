@@ -1,5 +1,9 @@
-import Round2.MarkedBound
-import Round2.Enclosure
+module
+
+public import Round2.MarkedBound
+public import Round2.Enclosure
+
+@[expose] public section
 
 /-! The diagonal lower bounds. The fixed theorem uses the explicit rate
 certificate. For the family the choice of rates can depend on x. The endpoint

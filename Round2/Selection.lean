@@ -1,5 +1,9 @@
-import Round2.Patterns
-import Round2.Probability
+module
+
+public import Round2.Patterns
+public import Round2.Probability
+
+@[expose] public section
 
 namespace Round2
 open Finset MeasureTheory ProbabilityTheory

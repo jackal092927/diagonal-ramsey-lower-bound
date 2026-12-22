@@ -1,7 +1,11 @@
-import Mathlib.Order.Interval.Finset.Nat
-import Round2.Exposure
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
+module
+
+public import Mathlib.Order.Interval.Finset.Nat
+public import Round2.Exposure
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+
+@[expose] public section
 
 /-! A backward explanation before the girth argument. Multiplicities count link
 occurrences even when the same block or edge appears in two branches. -/

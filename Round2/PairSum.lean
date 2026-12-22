@@ -1,5 +1,9 @@
-import Round2.Duo
-import Round2.TwinBound
+module
+
+public import Round2.Duo
+public import Round2.TwinBound
+
+@[expose] public section
 
 namespace Round2
 open Finset Rule

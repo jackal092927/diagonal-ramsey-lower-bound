@@ -1,5 +1,9 @@
-import Round2.Product
-import Round2.CandidateMass
+module
+
+public import Round2.Product
+public import Round2.CandidateMass
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory Finset
 namespace Round2

@@ -1,4 +1,8 @@
-import Round2.NodePrice
+module
+
+public import Round2.NodePrice
+
+@[expose] public section
 
 open Finset MeasureTheory
 namespace Round2.Aux.Marking

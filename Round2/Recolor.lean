@@ -1,7 +1,11 @@
-import Round2.Record
-import Round2.Edges
-import Mathlib.Tactic.Choose
-import Mathlib.Data.Finset.Max
+module
+
+public import Round2.Record
+public import Round2.Edges
+public import Mathlib.Tactic.Choose
+public import Mathlib.Data.Finset.Max
+
+@[expose] public section
 
 namespace Round2.Rule
 open Finset

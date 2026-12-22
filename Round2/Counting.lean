@@ -1,4 +1,8 @@
-import Round2.RootPrice
+module
+
+public import Round2.RootPrice
+
+@[expose] public section
 
 open Finset MeasureTheory ProbabilityTheory
 namespace Round2

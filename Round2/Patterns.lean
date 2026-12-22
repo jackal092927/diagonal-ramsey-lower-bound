@@ -1,5 +1,9 @@
-import Round2.Intrinsic
-import Round2.Product
+module
+
+public import Round2.Intrinsic
+public import Round2.Product
+
+@[expose] public section
 
 namespace Round2.Rule
 open MeasureTheory Finset

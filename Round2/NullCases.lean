@@ -1,5 +1,9 @@
-import Round2.Marginal
-import Round2.Clusters
+module
+
+public import Round2.Marginal
+public import Round2.Clusters
+
+@[expose] public section
 
 namespace Round2
 open Finset MeasureTheory ProbabilityTheory Filter

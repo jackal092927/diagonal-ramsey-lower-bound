@@ -1,4 +1,8 @@
-import Round2.Counting
+module
+
+public import Round2.Counting
+
+@[expose] public section
 
 namespace Round2
 open Finset Real MeasureTheory
@@ -32,7 +36,7 @@ theorem positions (o : t.Occurs P w U W) (unif : ∀ i ∈ t.nodes, (t.block i).
     have hi' := (mem_erase.mp hi).2
     have := o.arity i hi'
     exact position (by omega) ((o.group_card hi').trans (unif i hi'))
-  refine (prod_le_prod (fun _ _ => by positivity) h1).trans ?_
+  refine (prod_le_prod₀ (fun _ _ => by positivity) h1).trans ?_
   rw [prod_mul_distrib,prod_const,card_erase_of_mem o.root,← exp_sum,
     ← Finset.sum_div,← Finset.mul_sum]
   exact mul_le_mul_of_nonneg_left (exp_le_exp.mpr

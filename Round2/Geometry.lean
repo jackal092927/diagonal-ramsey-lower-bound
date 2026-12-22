@@ -1,5 +1,9 @@
-import Round2.Edges
-import Round2.Closure
+module
+
+public import Round2.Edges
+public import Round2.Closure
+
+@[expose] public section
 
 namespace Round2.Edge
 open Finset

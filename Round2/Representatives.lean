@@ -1,5 +1,9 @@
-import Round2.Enumeration
-import Round2.NodeFactors
+module
+
+public import Round2.Enumeration
+public import Round2.NodeFactors
+
+@[expose] public section
 
 /-! One representative per collection of active group tests, test type and
 minimization scores. Arbitrary node names and inactive fields have no cost. -/

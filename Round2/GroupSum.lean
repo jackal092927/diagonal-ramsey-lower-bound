@@ -1,5 +1,9 @@
-import Round2.NodeFactors
-import Round2.LocalEstimate
+module
+
+public import Round2.NodeFactors
+public import Round2.LocalEstimate
+
+@[expose] public section
 
 open Finset MeasureTheory ProbabilityTheory
 namespace Round2

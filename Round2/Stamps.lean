@@ -1,5 +1,9 @@
-import Round2.BranchInputs
-import Round2.PacketOps
+module
+
+public import Round2.BranchInputs
+public import Round2.PacketOps
+
+@[expose] public section
 
 namespace Round2
 open Finset

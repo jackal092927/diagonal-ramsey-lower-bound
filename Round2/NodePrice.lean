@@ -1,4 +1,8 @@
-import Round2.Marginal
+module
+
+public import Round2.Marginal
+
+@[expose] public section
 
 open Finset MeasureTheory Real
 namespace Round2

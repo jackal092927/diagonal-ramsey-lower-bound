@@ -1,6 +1,10 @@
-import Round2.Minimum
-import Round2.Rank
-import Round2.Numeric
+module
+
+public import Round2.Minimum
+public import Round2.Rank
+public import Round2.Numeric
+
+@[expose] public section
 
 namespace Round2
 open Finset Real Filter Topology

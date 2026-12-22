@@ -1,6 +1,10 @@
-import Round2.Positions
-import Round2.Masks
-import Round2.Representatives
+module
+
+public import Round2.Positions
+public import Round2.Masks
+public import Round2.Representatives
+
+@[expose] public section
 
 namespace Round2
 open Finset Filter MeasureTheory ProbabilityTheory

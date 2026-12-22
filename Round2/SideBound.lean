@@ -1,4 +1,8 @@
-import Round2.CatalogSum
+module
+
+public import Round2.CatalogSum
+
+@[expose] public section
 
 namespace Round2
 open Finset Real Packet

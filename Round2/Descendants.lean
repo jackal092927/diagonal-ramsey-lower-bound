@@ -1,4 +1,8 @@
-import Round2.Stamps
+module
+
+public import Round2.Stamps
+
+@[expose] public section
 
 namespace Round2.Tree
 open Finset

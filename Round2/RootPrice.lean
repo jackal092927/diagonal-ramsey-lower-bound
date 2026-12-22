@@ -1,4 +1,8 @@
-import Round2.NodePrice
+module
+
+public import Round2.NodePrice
+
+@[expose] public section
 
 open Finset MeasureTheory Real
 namespace Round2.Aux.Marking
@@ -77,7 +81,7 @@ theorem tree_price (lg : d.Legal K U W B) (o : d.tree.Occurs d.test w U W)
     (h0 : 0 ≤ d.test.p) (h1 : d.test.p ≤ 1) (ha : 0 ≤ s.alpha) :
     (∏ i ∈ d.tree.nodes, ∫ z, d.factor s i z ∂draw E n) ≤
       ∏ i ∈ d.tree.nodes, d.nodeCost s n i := by
-  refine prod_le_prod (fun i _ => integral_nonneg (factor_nonneg s d i)) ?_
+  refine prod_le_prod₀ (fun i _ => integral_nonneg (factor_nonneg s d i)) ?_
   intro i hi
   unfold nodeCost
   split

@@ -1,5 +1,9 @@
-import Round2.Repertoire
-import Round2.Exceptions
+module
+
+public import Round2.Repertoire
+public import Round2.Exceptions
+
+@[expose] public section
 
 namespace Round2
 open Finset MeasureTheory ProbabilityTheory

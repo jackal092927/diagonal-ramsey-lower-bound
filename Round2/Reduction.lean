@@ -1,5 +1,9 @@
-import Round2.Numeric
-import Round2.Headroom
+module
+
+public import Round2.Numeric
+public import Round2.Headroom
+
+@[expose] public section
 
 namespace Round2
 open Finset Filter MeasureTheory

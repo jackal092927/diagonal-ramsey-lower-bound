@@ -1,4 +1,8 @@
-import Round2.Law
+module
+
+public import Round2.Law
+
+@[expose] public section
 
 open MeasureTheory Finset Real
 noncomputable section

@@ -1,5 +1,9 @@
-import Round2.Unroll
-import Round2.Headroom
+module
+
+public import Round2.Unroll
+public import Round2.Headroom
+
+@[expose] public section
 
 namespace Round2
 open Finset

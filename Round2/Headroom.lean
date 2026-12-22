@@ -1,5 +1,9 @@
-import Round2.ScaleBounds
-import Round2.Budget
+module
+
+public import Round2.ScaleBounds
+public import Round2.Budget
+
+@[expose] public section
 
 namespace Round2
 open Real Filter Topology Finset

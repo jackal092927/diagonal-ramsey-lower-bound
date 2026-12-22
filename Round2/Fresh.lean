@@ -1,5 +1,9 @@
-import Round2.Induction
-import Round2.Integration
+module
+
+public import Round2.Induction
+public import Round2.Integration
+
+@[expose] public section
 
 open Finset Real MeasureTheory
 noncomputable section

@@ -1,5 +1,9 @@
-import Round2.Series
-import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+module
+
+public import Round2.Series
+public import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+
+@[expose] public section
 
 /-! A finite weighted overcount. Contributions on different encodings of the
 same payload may be kept. Equal pairs can be merged before the next step. -/

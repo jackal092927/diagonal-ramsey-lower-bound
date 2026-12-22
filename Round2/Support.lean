@@ -1,8 +1,12 @@
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Data.Finset.Powerset
-import Round2.Intrinsic
-import Mathlib.Tactic.Choose
-import Mathlib.Data.Finset.Max
+module
+
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Data.Finset.Powerset
+public import Round2.Intrinsic
+public import Mathlib.Tactic.Choose
+public import Mathlib.Data.Finset.Max
+
+@[expose] public section
 
 namespace Round2.Rule
 open Finset

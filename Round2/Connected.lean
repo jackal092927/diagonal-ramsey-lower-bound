@@ -1,4 +1,8 @@
-import Round2.Routes
+module
+
+public import Round2.Routes
+
+@[expose] public section
 
 /-! Connected block families used for exceptional witnesses. The increasing
 order of attachment can start at any one of the blocks, including a block

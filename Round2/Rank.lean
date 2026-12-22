@@ -1,4 +1,8 @@
-import Round2.Discount
+module
+
+public import Round2.Discount
+
+@[expose] public section
 
 open Real MeasureTheory intervalIntegral Finset
 namespace Round2

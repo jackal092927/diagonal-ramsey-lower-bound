@@ -1,4 +1,8 @@
-import Round2.TreeTerm
+module
+
+public import Round2.TreeTerm
+
+@[expose] public section
 
 open Finset MeasureTheory ProbabilityTheory
 namespace Round2
@@ -92,6 +96,7 @@ theorem integral_disjoint {f g : Data E → ℝ} (hd : Disjoint I J)
   have h := integral_map (μ := (draw E n).prod (draw E n)) (merge_meas I).aemeasurable
     (hf.mul hg).aestronglyMeasurable
   rw [splice_preserves] at h
+  simp only [Pi.mul_apply] at h
   rw [h,← integral_prod_mul]
   apply integral_congr_ae
   filter_upwards with p

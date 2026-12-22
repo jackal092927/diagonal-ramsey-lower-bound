@@ -1,5 +1,9 @@
-import Round2.Arithmetic
-import Round2.Target
+module
+
+public import Round2.Arithmetic
+public import Round2.Target
+
+@[expose] public section
 
 namespace Round2
 open Real Filter Topology

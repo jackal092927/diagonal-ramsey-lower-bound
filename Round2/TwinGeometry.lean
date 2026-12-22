@@ -1,4 +1,8 @@
-import Round2.Decay
+module
+
+public import Round2.Decay
+
+@[expose] public section
 
 namespace Round2.Edge
 open Finset

@@ -1,5 +1,9 @@
-import Round2.Geometry
-import Round2.Normalization
+module
+
+public import Round2.Geometry
+public import Round2.Normalization
+
+@[expose] public section
 
 open Real Filter Topology
 namespace Round2.Edge

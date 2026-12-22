@@ -1,6 +1,10 @@
-import Mathlib.Combinatorics.SimpleGraph.Clique
-import Mathlib.Data.Real.Archimedean
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Clique
+public import Mathlib.Data.Real.Archimedean
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 namespace Round2
 open Finset SimpleGraph

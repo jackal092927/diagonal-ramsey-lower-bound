@@ -1,4 +1,8 @@
-import Round2.Crowding
+module
+
+public import Round2.Crowding
+
+@[expose] public section
 
 namespace Round2
 open Finset Filter Real Topology

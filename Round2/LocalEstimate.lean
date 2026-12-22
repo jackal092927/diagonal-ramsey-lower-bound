@@ -1,5 +1,9 @@
-import Round2.Tails
-import Round2.Overhead
+module
+
+public import Round2.Tails
+public import Round2.Overhead
+
+@[expose] public section
 
 /-! Interface to (D). Tails supplies the scalar estimate and MarkedBound
 proves the inequality on actual local integrals. -/

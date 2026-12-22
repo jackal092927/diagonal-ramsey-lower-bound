@@ -1,7 +1,11 @@
-import Round2.Geometry
-import Round2.Recolor
-import Round2.Patterns
-import Round2.Target
+module
+
+public import Round2.Geometry
+public import Round2.Recolor
+public import Round2.Patterns
+public import Round2.Target
+
+@[expose] public section
 
 namespace Round2
 open Finset MeasureTheory Filter

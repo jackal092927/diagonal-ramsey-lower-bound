@@ -1,8 +1,12 @@
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Data.Real.Basic
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-! The mass and the positive-part functional of Step 3. -/
 namespace Round2
@@ -118,7 +122,7 @@ theorem restrict_mass (s : A → Finset E) (hq : ∀ i, 0 ≤ q i) {U I : Finset
       calc
         _ = (if v ∈ s a then q a else 0) := (if_pos hvs).symm
         _ ≤ _ := single_le_sum (f := fun u => if u ∈ s a then q a else 0)
-          (fun u _ => by dsimp only; split <;> simp [hq]) hv
+          (fun u _ => by split <;> simp [hq]) hv
     _ ≤ ∑ _v ∈ I, l := by
       rw [sum_comm]
       refine sum_le_sum fun v hv => ?_

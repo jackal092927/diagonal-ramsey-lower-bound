@@ -1,4 +1,8 @@
-import Round2.StepSum
+module
+
+public import Round2.StepSum
+
+@[expose] public section
 
 namespace Round2.Rule
 open Finset

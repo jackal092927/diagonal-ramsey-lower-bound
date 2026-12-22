@@ -1,4 +1,8 @@
-import Round2.PairSum
+module
+
+public import Round2.PairSum
+
+@[expose] public section
 
 namespace Round2.Params
 open Finset Rule

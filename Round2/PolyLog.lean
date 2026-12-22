@@ -1,4 +1,8 @@
-import Round2.Overhead
+module
+
+public import Round2.Overhead
+
+@[expose] public section
 
 namespace Round2.Standard
 open Filter Real Topology

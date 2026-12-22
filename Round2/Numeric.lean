@@ -1,4 +1,8 @@
-import Round2.ScaleBounds
+module
+
+public import Round2.ScaleBounds
+
+@[expose] public section
 open Real Filter Topology
 
 namespace Round2.Standard

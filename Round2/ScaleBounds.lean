@@ -1,6 +1,10 @@
-import Round2.Decay
-import Round2.Finite
-import Round2.Rates
+module
+
+public import Round2.Decay
+public import Round2.Finite
+public import Round2.Rates
+
+@[expose] public section
 
 namespace Round2
 open Real Filter Topology

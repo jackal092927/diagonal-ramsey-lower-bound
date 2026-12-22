@@ -1,5 +1,9 @@
-import Round2.Graph
-import Mathlib.Data.Finset.Powerset
+module
+
+public import Round2.Graph
+public import Mathlib.Data.Finset.Powerset
+
+@[expose] public section
 
 namespace Round2
 open Finset
@@ -109,11 +113,11 @@ def pair (a b : V) (h : a ≠ b) : Edge V :=
 
 def graph (c : Edge V → Bool) : SimpleGraph V where
   Adj a b := ∃ h : a ≠ b, c (pair a b h) = true
-  symm := by
+  symm := ⟨by
     intro a b h
     obtain ⟨h,e⟩ := h
     exact ⟨h.symm, by rwa [show pair b a h.symm = pair a b h by
-      apply Subtype.ext; exact Finset.pair_comm b a]⟩
+      apply Subtype.ext; exact Finset.pair_comm b a]⟩⟩
   loopless := ⟨fun _ h => h.choose rfl⟩
 
 def Proper (c : Edge V → Bool) (k : ℕ) : Prop :=

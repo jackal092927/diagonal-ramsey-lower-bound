@@ -1,7 +1,11 @@
-import Round2.Tree
-import Mathlib.Data.Nat.Pairing
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+module
+
+public import Round2.Tree
+public import Mathlib.Data.Nat.Pairing
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+
+@[expose] public section
 
 /-! Topological node names for joining a family of unrolled records. The
 first link out of the root distinguishes the child subtrees. -/

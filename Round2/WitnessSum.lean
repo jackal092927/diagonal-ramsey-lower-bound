@@ -1,4 +1,8 @@
-import Round2.Witnesses
+module
+
+public import Round2.Witnesses
+
+@[expose] public section
 
 namespace Round2
 open Finset MeasureTheory ProbabilityTheory Filter

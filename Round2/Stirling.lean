@@ -1,4 +1,8 @@
-import Round2.Growth
+module
+
+public import Round2.Growth
+
+@[expose] public section
 
 open Real Filter Topology
 noncomputable section

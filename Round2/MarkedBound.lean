@@ -1,4 +1,8 @@
-import Round2.TestSum
+module
+
+public import Round2.TestSum
+
+@[expose] public section
 
 namespace Round2
 open Finset Filter Real

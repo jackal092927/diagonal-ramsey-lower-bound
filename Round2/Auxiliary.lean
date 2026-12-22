@@ -1,4 +1,8 @@
-import Round2.Cover
+module
+
+public import Round2.Cover
+
+@[expose] public section
 
 open Finset MeasureTheory
 namespace Round2

@@ -1,4 +1,8 @@
-import Round2.Descendants
+module
+
+public import Round2.Descendants
+
+@[expose] public section
 
 namespace Round2
 open Finset

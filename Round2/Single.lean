@@ -1,4 +1,8 @@
-import Round2.Moment
+module
+
+public import Round2.Moment
+
+@[expose] public section
 
 namespace Round2.Rule
 open Finset MeasureTheory ProbabilityTheory

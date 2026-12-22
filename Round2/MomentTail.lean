@@ -1,4 +1,8 @@
-import Round2.Numeric
+module
+
+public import Round2.Numeric
+
+@[expose] public section
 
 namespace Round2.Standard
 open Filter Real

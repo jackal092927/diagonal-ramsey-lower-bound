@@ -1,5 +1,9 @@
-import Round2.Discount
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
+module
+
+public import Round2.Discount
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
+
+@[expose] public section
 
 namespace Round2
 open Real MeasureTheory intervalIntegral

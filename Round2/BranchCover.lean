@@ -1,5 +1,9 @@
-import Round2.ForestCover
-import Round2.FeeSplit
+module
+
+public import Round2.ForestCover
+public import Round2.FeeSplit
+
+@[expose] public section
 
 namespace Round2
 open Finset Packet Real

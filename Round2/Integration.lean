@@ -1,6 +1,10 @@
-import Round2.Exposure
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.MeasureTheory.Measure.Real
+module
+
+public import Round2.Exposure
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.MeasureTheory.Measure.Real
+
+@[expose] public section
 
 open MeasureTheory
 namespace Round2

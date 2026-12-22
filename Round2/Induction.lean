@@ -1,4 +1,8 @@
-import Round2.Subtraction
+module
+
+public import Round2.Subtraction
+
+@[expose] public section
 
 open MeasureTheory Finset Real
 noncomputable section

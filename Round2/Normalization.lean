@@ -1,4 +1,8 @@
-import Round2.Stirling
+module
+
+public import Round2.Stirling
+
+@[expose] public section
 
 open Real Filter Topology
 noncomputable section

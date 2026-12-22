@@ -1,4 +1,8 @@
-import Round2.Fees
+module
+
+public import Round2.Fees
+
+@[expose] public section
 
 namespace Round2.Params.Frame
 open Finset Real Packet

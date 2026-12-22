@@ -1,4 +1,8 @@
-import Round2.Arithmetic
+module
+
+public import Round2.Arithmetic
+
+@[expose] public section
 
 namespace Round2.Enclosure
 open Finset Real MeasureTheory

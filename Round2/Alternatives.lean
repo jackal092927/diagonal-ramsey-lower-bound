@@ -1,4 +1,8 @@
-import Round2.Auxiliary
+module
+
+public import Round2.Auxiliary
+
+@[expose] public section
 namespace Round2
 open Finset
 open scoped Classical

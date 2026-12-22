@@ -1,4 +1,8 @@
-import Round2.Rare
+module
+
+public import Round2.Rare
+
+@[expose] public section
 
 /-! Simultaneous scalar bounds for side branches rooted at a link of a
 regular parent, and for those at a link of an unrestricted parent. Strict

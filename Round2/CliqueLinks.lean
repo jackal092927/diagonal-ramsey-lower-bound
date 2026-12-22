@@ -1,4 +1,8 @@
-import Round2.ShapeSum
+module
+
+public import Round2.ShapeSum
+
+@[expose] public section
 
 namespace Round2.Params
 open Finset MeasureTheory Real

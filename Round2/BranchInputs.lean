@@ -1,4 +1,8 @@
-import Round2.BranchCaps
+module
+
+public import Round2.BranchCaps
+
+@[expose] public section
 
 namespace Round2
 open Finset Real Filter MeasureTheory intervalIntegral

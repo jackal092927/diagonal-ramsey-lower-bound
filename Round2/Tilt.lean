@@ -1,4 +1,8 @@
-import Round2.Growing
+module
+
+public import Round2.Growing
+
+@[expose] public section
 
 namespace Round2.Rule
 open Finset

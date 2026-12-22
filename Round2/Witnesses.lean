@@ -1,4 +1,8 @@
-import Round2.Hits
+module
+
+public import Round2.Hits
+
+@[expose] public section
 
 namespace Round2
 open Finset MeasureTheory ProbabilityTheory

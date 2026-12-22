@@ -1,5 +1,9 @@
-import Round2.WalkSupport
-import Round2.TraceCases
+module
+
+public import Round2.WalkSupport
+public import Round2.TraceCases
+
+@[expose] public section
 
 namespace Round2
 open Finset

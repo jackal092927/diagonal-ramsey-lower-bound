@@ -1,4 +1,8 @@
-import Round2.Fresh
+module
+
+public import Round2.Fresh
+
+@[expose] public section
 
 open MeasureTheory Finset
 namespace Round2

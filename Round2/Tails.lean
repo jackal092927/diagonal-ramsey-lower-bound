@@ -1,5 +1,9 @@
-import Round2.Attachment
-import Round2.Series
+module
+
+public import Round2.Attachment
+public import Round2.Series
+
+@[expose] public section
 
 namespace Round2.Standard
 open Real Filter Topology

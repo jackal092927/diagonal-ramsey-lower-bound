@@ -1,4 +1,8 @@
-import Round2.Overlap
+module
+
+public import Round2.Overlap
+
+@[expose] public section
 
 /-! The combinatorial inputs are exposed in the type of
 positive_of_covers. No Independence, (3), (4), (5), (6) or (7) premises. -/

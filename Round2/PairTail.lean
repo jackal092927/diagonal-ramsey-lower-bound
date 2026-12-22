@@ -1,5 +1,9 @@
-import Round2.PairMass
-import Round2.ClusterTail
+module
+
+public import Round2.PairMass
+public import Round2.ClusterTail
+
+@[expose] public section
 
 namespace Round2.Standard
 open Filter Real
@@ -54,7 +58,10 @@ theorem pair_tail (c : Cert x p) :
   have mp := zero_lt_one.trans_le m1
   have h0 : 0 ≤ u.p :=
     div_nonneg (mul_nonneg (by norm_num) (Real.log_nonneg m1)) mp.le
-  have z : (1+u.p)^u.s.m ≤ (u.s.m:ℝ)^100 := by simpa using moment_growth m1 1
+  have z : (1+u.p)^u.s.m ≤ (u.s.m:ℝ)^100 := by
+    have e := moment_growth m1 1
+    rw [Nat.cast_one, one_mul, one_mul] at e
+    exact e
   have mm : (u.s.m:ℝ) ≤ (k:ℝ)^2 := (size_bounds hk).2
   have g := twin_polynomial kp mm
   have nn := zero_le_one.trans (Edge.square_ge k)

@@ -1,4 +1,8 @@
-import Round2.WitnessSum
+module
+
+public import Round2.WitnessSum
+
+@[expose] public section
 
 namespace Round2
 open Finset
@@ -46,7 +50,9 @@ def extend (L : Finset (Finset E)) (W : Finset E) (B : Finset (Finset E)) :=
     ∀ X ∈ B, (Y ∩ X).card ≤ 1
 
 theorem empty_roots (L : Finset (Finset E)) (W : Finset E) (n : ℕ) :
-    ∅ ∈ roots L W n := by simp [roots,Joined,LinearBlocks]
+    ∅ ∈ roots L W n := by
+  rw [roots, mem_filter]
+  simp [Joined,LinearBlocks]
 
 theorem peel_root (h : A ∈ roots L W (n+1)) (ne : A ≠ ∅) :
     ∃ B ∈ roots L W n, ∃ Y ∈ extend L W B, insert Y B = A := by

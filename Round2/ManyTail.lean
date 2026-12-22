@@ -1,5 +1,9 @@
-import Round2.Hits
-import Round2.MomentTail
+module
+
+public import Round2.Hits
+public import Round2.MomentTail
+
+@[expose] public section
 
 namespace Round2.Standard
 open Filter Real
@@ -22,7 +26,10 @@ theorem many_tail (c : Cert x p) :
   have qw : Edge.loadAt u.n u.k ≤ 1 := q.le
   have q0 : 0 ≤ Edge.loadAt u.n u.k := by unfold Edge.loadAt Aux.price; positivity
   have nneg : 0 ≤ (1+7*u.p)^u.s.m / 4^u.f := by positivity
-  have t : (1+u.p)^u.s.m ≤ (u.s.m:ℝ)^100 := by simpa using moment_growth h 1
+  have t : (1+u.p)^u.s.m ≤ (u.s.m:ℝ)^100 := by
+    have e := moment_growth h 1
+    rw [Nat.cast_one, one_mul, one_mul] at e
+    exact e
   have a : 8 * W.card * Edge.loadAt u.n u.k ≤ 8 * (u.s.m:ℝ) := by
     refine (mul_le_mul_of_nonneg_left qw (by positivity)).trans ?_
     rw [mul_one]

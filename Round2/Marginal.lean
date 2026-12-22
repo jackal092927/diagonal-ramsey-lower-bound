@@ -1,4 +1,8 @@
-import Round2.GroupSum
+module
+
+public import Round2.GroupSum
+
+@[expose] public section
 
 namespace Round2
 open MeasureTheory ProbabilityTheory Finset Real
@@ -87,7 +91,9 @@ theorem minimum_slice {S : Finset E} {v : E} (hv : v ∈ S) (c : Bool) (L : Set 
         (by linarith [hx.1.le]))).trans (hb _ hx)
     unfold gate
     simp only [Set.indicator,Pi.one_apply,Data.coords]
-    split_ifs <;> simp [Real.norm_of_nonneg hG, hm, hle]
+    by_cases h1 : x.color v ∈ ({c} : Set Bool) <;> by_cases h2 : x.tag v ∈ L <;>
+      simp only [h1, h2, ↓reduceIte, mul_one, mul_zero, one_mul, zero_mul, norm_zero,
+        Real.norm_of_nonneg hG] <;> assumption
   · apply integral_mono_ae ii.integral_prod_left ig
     filter_upwards [weight_ae (n := n) v,ii.prod_right_ae] with x hx hix
     let a := Aux.offer x v S

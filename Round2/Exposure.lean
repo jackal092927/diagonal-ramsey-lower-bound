@@ -1,4 +1,8 @@
-import Round2.Replacement
+module
+
+public import Round2.Replacement
+
+@[expose] public section
 namespace Round2
 
 open Finset

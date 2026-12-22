@@ -1,6 +1,10 @@
-import Round2.ShapeSum
-import Round2.ClusterGrowth
-import Round2.ManyTail
+module
+
+public import Round2.ShapeSum
+public import Round2.ClusterGrowth
+public import Round2.ManyTail
+
+@[expose] public section
 
 namespace Round2.Standard
 open Filter Real
@@ -25,7 +29,10 @@ theorem cluster_tail (c : Cert x p) :
   have mp := zero_lt_one.trans_le h
   have h0 : 0 ≤ u.p :=
     div_nonneg (mul_nonneg (by norm_num) (Real.log_nonneg h)) mp.le
-  have t : (1+u.p)^u.s.m ≤ (u.s.m:ℝ)^100 := by simpa using moment_growth h 1
+  have t : (1+u.p)^u.s.m ≤ (u.s.m:ℝ)^100 := by
+    have e := moment_growth h 1
+    rw [Nat.cast_one, one_mul, one_mul] at e
+    exact e
   have hr : 1 ≤ R := by
     rw [div_lt_iff₀ pp,one_mul] at r
     exact (one_le_div (by positivity)).mpr r.le

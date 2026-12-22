@@ -1,5 +1,9 @@
-import Round2.Rates
-import Mathlib.Data.Fintype.Perm
+module
+
+public import Round2.Rates
+public import Mathlib.Data.Fintype.Perm
+
+@[expose] public section
 
 namespace Round2
 open Real Finset

@@ -1,6 +1,10 @@
-import Round2.Discount
-import Mathlib.Tactic.NormNum.BigOperators
-import Mathlib.Tactic.NormNum.NatFactorial
+module
+
+public import Round2.Discount
+public import Mathlib.Tactic.NormNum.BigOperators
+public import Mathlib.Tactic.NormNum.NatFactorial
+
+@[expose] public section
 
 namespace Round2
 open Real Finset MeasureTheory

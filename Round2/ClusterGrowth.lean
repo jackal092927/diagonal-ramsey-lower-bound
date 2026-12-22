@@ -1,5 +1,9 @@
-import Round2.StepSum
-import Round2.PolyLog
+module
+
+public import Round2.StepSum
+public import Round2.PolyLog
+
+@[expose] public section
 
 namespace Round2.Standard
 open Filter Real Params

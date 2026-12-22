@@ -1,4 +1,8 @@
-import Round2.Cut
+module
+
+public import Round2.Cut
+
+@[expose] public section
 namespace Round2.Tree
 
 open Finset

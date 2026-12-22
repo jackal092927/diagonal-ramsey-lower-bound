@@ -1,4 +1,8 @@
-import Round2.Enumeration
+module
+
+public import Round2.Enumeration
+
+@[expose] public section
 
 namespace Round2.Aux
 open Finset MeasureTheory ProbabilityTheory

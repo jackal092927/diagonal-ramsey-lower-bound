@@ -1,4 +1,8 @@
-import Round2.SideBound
+module
+
+public import Round2.SideBound
+
+@[expose] public section
 
 namespace Round2.Params
 open Finset Packet Real

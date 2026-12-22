@@ -1,4 +1,8 @@
-import Round2.NullCases
+module
+
+public import Round2.NullCases
+
+@[expose] public section
 
 /-! Finite exponential moments of the free positions of a dangerous system.
 These upper bounds also apply to any subevent, without requiring a separate

@@ -1,5 +1,9 @@
-import Round2.Graft
-import Round2.Routes
+module
+
+public import Round2.Graft
+public import Round2.Routes
+
+@[expose] public section
 
 namespace Round2.Tree
 open Finset
