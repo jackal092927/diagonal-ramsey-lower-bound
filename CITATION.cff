@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: If you use this proof, please cite the paper.
+title: "A constant-term improvement of the diagonal Ramsey lower bound, verified in Lean 4"
+type: software
+authors:
+  - family-names: Xin
+    given-names: Cheng
+repository-code: https://github.com/jackal092927/diagonal-ramsey-lower-bound
+license: MIT
+date-released: 2026-12-22
+abstract: >-
+  A Lean 4 proof that R(k,k) > (sqrt 2/e) 2^(k/2) (k + (log k)/2 + log(2 pi)/2 - 2 + log(17/40))
+  for all large k, and that the liminf of e R(k,k)/(sqrt 2 2^(k/2)) - k - (log k)/2 is at least
+  log(2 pi)/2 - 2 + log xi with xi = 0.42661715923688...
+keywords:
+  - Ramsey numbers
+  - Lean 4
+  - formal verification
+preferred-citation:
+  type: article
+  title: "A constant-term improvement of the diagonal Ramsey lower bound, verified in Lean 4"
+  authors:
+    - family-names: Xin
+      given-names: Cheng
+  year: 2026
+  url: https://github.com/jackal092927/diagonal-ramsey-lower-bound/blob/main/paper/main.pdf

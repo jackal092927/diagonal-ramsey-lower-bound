@@ -1,0 +1,20 @@
+2026-12-22T03:10:28.523430+00:00 $ (cd . && LEAN_NUM_THREADS=5 lean --version)
+2026-12-22T03:10:28.771294+00:00 lean-version exited 0
+2026-12-22T03:10:28.777648+00:00 $ (cd . && LEAN_NUM_THREADS=5 lake --version)
+2026-12-22T03:10:28.905974+00:00 lake-version exited 0
+2026-12-22T03:10:30.516560+00:00 Checked all locked dependency revisions and tracked source trees.
+2026-12-22T03:10:30.523572+00:00 $ (cd . && LEAN_NUM_THREADS=5 lake build Round2)
+2026-12-22T03:14:05.272509+00:00 build exited 0
+2026-12-22T03:14:05.287931+00:00 Fresh build produced every local module (126).
+2026-12-22T03:14:05.292061+00:00 $ (cd . && LEAN_NUM_THREADS=2 lake env leanchecker -v --fresh Round2)
+2026-12-22T03:14:05.292098+00:00 $ (cd . && LEAN_NUM_THREADS=5 lake env lean Audit.lean)
+2026-12-22T03:16:47.946583+00:00 axioms exited 0
+2026-12-22T03:16:47.980739+00:00 Printed types and axioms for 430 declarations.
+2026-12-22T03:16:47.985295+00:00 $ (cd . && LEAN_NUM_THREADS=2 lake env lean CheckTargets.lean)
+2026-12-22T03:17:11.580334+00:00 targets exited 0
+2026-12-22T03:17:11.588958+00:00 Checked 13 expanded statements and 20 required dependency reports.
+2026-12-22T03:17:11.597088+00:00 $ (cd . && LEAN_NUM_THREADS=2 lake env leanchecker -v Round2)
+2026-12-22T03:17:31.413698+00:00 replay-fresh exited 0
+2026-12-22T03:20:34.977706+00:00 replay exited 0
+2026-12-22T03:20:34.989880+00:00 Imported environment replayed from an empty Lean environment.
+2026-12-22T03:20:35.019509+00:00 PASS fixed, family, graph and liminf statements, module inventory, source hashes, dependency reports and Lean kernel replay.

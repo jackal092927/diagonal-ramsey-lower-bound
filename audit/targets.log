@@ -1,0 +1,102 @@
+have this := Round2.R_least;
+this : ∀ (k : ℕ),
+  IsLeast {n | ∀ (G : SimpleGraph (Fin n)), (∃ X, G.IsNClique k X) ∨ ∃ X, G.IsNIndepSet k X} (Round2.R k)
+have this := Round2.lower_iff_colorings;
+this : ∀ (x : ℝ),
+  (∀ᶠ (k : ℕ) in Filter.atTop,
+      √2 / rexp 1 * 2 ^ (↑k / 2) * (↑k + Real.log ↑k / 2 + Real.log (2 * π) / 2 - 2 + Real.log x) < ↑(Round2.R k)) ↔
+    ∀ᶠ (k : ℕ) in Filter.atTop,
+      ∃ G,
+        (∀
+            (X :
+              Finset
+                (Fin ⌊√2 / rexp 1 * 2 ^ (↑k / 2) * (↑k + Real.log ↑k / 2 + Real.log (2 * π) / 2 - 2 + Real.log x)⌋₊)),
+            ¬G.IsNClique k X) ∧
+          ∀
+            (X :
+              Finset
+                (Fin ⌊√2 / rexp 1 * 2 ^ (↑k / 2) * (↑k + Real.log ↑k / 2 + Real.log (2 * π) / 2 - 2 + Real.log x)⌋₊)),
+            ¬G.IsNIndepSet k X
+have this := Round2.root_unique;
+this : ∃! x,
+  x ∈ Set.Ioo 0 1 ∧
+    (Real.log x + x * ∫ (t : ℝ) (u : ℝ) in 0..1, rexp (-(x * t) * u)) + (1 - x) * ∫ (t : ℝ) in 0..1, rexp (-x * t) = 0
+have this := Round2.xi_spec;
+this : Round2.xi ∈ Set.Ioo 0 1 ∧
+  (Real.log Round2.xi + Round2.xi * ∫ (t : ℝ) (u : ℝ) in 0..1, rexp (-(Round2.xi * t) * u)) +
+      (1 - Round2.xi) * ∫ (t : ℝ) in 0..1, rexp (-Round2.xi * t) =
+    0
+have this := Round2.Enclosure.xi_interval;
+this : 0.42661715923688 < Round2.xi ∧ Round2.xi < 0.42661715923689
+have this := Round2.Enclosure.gain_interval;
+this : 0.14813174949 < 1 + Real.log Round2.xi ∧ 1 + Real.log Round2.xi < 0.14813174950
+have this := Round2.diagonal_ramsey_fixed;
+this : ∀ᶠ (k : ℕ) in Filter.atTop,
+  √2 / rexp 1 * 2 ^ (↑k / 2) * (↑k + Real.log ↑k / 2 + Real.log (2 * π) / 2 - 2 + Real.log (17 / 40)) < ↑(Round2.R k)
+have this := Round2.diagonal_ramsey_family;
+this : ∀ (x : ℝ),
+  0 < x →
+    x < Round2.xi →
+      ∀ᶠ (k : ℕ) in Filter.atTop,
+        √2 / rexp 1 * 2 ^ (↑k / 2) * (↑k + Real.log ↑k / 2 + Real.log (2 * π) / 2 - 2 + Real.log x) < ↑(Round2.R k)
+have this := Round2.diagonal_ramsey_liminf;
+this : ↑(Real.log (2 * π) / 2 - 2 + Real.log Round2.xi) ≤
+  Filter.liminf (fun k => ↑(rexp 1 * ↑(Round2.R k) / (√2 * 2 ^ (↑k / 2)) - ↑k - Real.log ↑k / 2)) Filter.atTop
+have this := Round2.equation_14;
+this : ↑(Real.log (2 * π) / 2 - 3 + (1 + Real.log Round2.xi)) ≤
+  Filter.liminf (fun k => ↑(rexp 1 * ↑(Round2.R k) / (√2 * 2 ^ (↑k / 2)) - ↑k - Real.log ↑k / 2)) Filter.atTop
+have this := Round2.diagonal_ramsey_graphs;
+this : ∀ᶠ (k : ℕ) in Filter.atTop,
+  ∃ G,
+    (∀
+        (X :
+          Finset
+            (Fin
+              ⌊√2 / rexp 1 * 2 ^ (↑k / 2) * (↑k + Real.log ↑k / 2 + Real.log (2 * π) / 2 - 2 + Real.log (17 / 40))⌋₊)),
+        ¬G.IsNClique k X) ∧
+      ∀
+        (X :
+          Finset
+            (Fin
+              ⌊√2 / rexp 1 * 2 ^ (↑k / 2) * (↑k + Real.log ↑k / 2 + Real.log (2 * π) / 2 - 2 + Real.log (17 / 40))⌋₊)),
+        ¬G.IsNIndepSet k X
+have this := Round2.diagonal_ramsey_graphs_family;
+this : ∀ (x : ℝ),
+  0 < x →
+    x < Round2.xi →
+      ∀ᶠ (k : ℕ) in Filter.atTop,
+        ∃ G,
+          (∀
+              (X :
+                Finset
+                  (Fin ⌊√2 / rexp 1 * 2 ^ (↑k / 2) * (↑k + Real.log ↑k / 2 + Real.log (2 * π) / 2 - 2 + Real.log x)⌋₊)),
+              ¬G.IsNClique k X) ∧
+            ∀
+              (X :
+                Finset
+                  (Fin ⌊√2 / rexp 1 * 2 ^ (↑k / 2) * (↑k + Real.log ↑k / 2 + Real.log (2 * π) / 2 - 2 + Real.log x)⌋₊)),
+              ¬G.IsNIndepSet k X
+have this := Round2.decimal_lower;
+this : ∀ᶠ (k : ℕ) in Filter.atTop,
+  √2 / rexp 1 * 2 ^ (↑k / 2) * (↑k + Real.log ↑k / 2 + Real.log (2 * π) / 2 - 2 + Real.log 0.42661715923688) <
+    ↑(Round2.R k)
+'Round2.R_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Round2.lower_iff_colorings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Round2.root_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Round2.xi_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Round2.Enclosure.xi_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Round2.Enclosure.gain_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Round2.Standard.marked_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Round2.Standard.count_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Round2.Standard.estimate_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Round2.Standard.lower_of_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Round2.fixed_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Round2.family_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Round2.limit_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Round2.diagonal_ramsey_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Round2.diagonal_ramsey_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Round2.diagonal_ramsey_liminf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Round2.equation_14' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Round2.diagonal_ramsey_graphs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Round2.diagonal_ramsey_graphs_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Round2.decimal_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
