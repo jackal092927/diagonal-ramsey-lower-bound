@@ -1,6 +1,6 @@
 # A diagonal Ramsey lower bound with a larger constant term, checked in Lean
 
-Cheng Xin · December 2026 · [Paper (PDF)](paper/main.pdf)
+Cheng Xin · December 2026 · [Paper (PDF)](paper/main.pdf), which also proves the [upper bound](https://github.com/jackal092927/diagonal-ramsey-upper-bound)
 
 Let $R(k,k)$ be the least $n$ such that every simple graph on $n$ vertices has a clique or an independent set of size $k$. All logarithms are natural. The Lean declaration `Round2.diagonal_ramsey_fixed` proves that for all sufficiently large $k$
 

@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: If you use this proof, please cite the paper.
-title: "A constant-term improvement of the diagonal Ramsey lower bound, verified in Lean 4"
+title: "Diagonal Ramsey numbers: an upper bound below 2.9818637^k and a constant-term improvement of the lower bound, both verified in Lean 4"
 type: software
 authors:
   - family-names: Xin
@@ -18,7 +18,7 @@ keywords:
   - formal verification
 preferred-citation:
   type: article
-  title: "A constant-term improvement of the diagonal Ramsey lower bound, verified in Lean 4"
+  title: "Diagonal Ramsey numbers: an upper bound below 2.9818637^k and a constant-term improvement of the lower bound, both verified in Lean 4"
   authors:
     - family-names: Xin
       given-names: Cheng
