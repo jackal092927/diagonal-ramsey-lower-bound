@@ -164,7 +164,9 @@ alignment:
     In Lean, F(x) is written out with interval integrals, and 2^(k/2) is the real
     power with exponent k/2. "For all sufficiently large k" is written
     "exists K, for all k >= K". The companion paper is paper/main.pdf in this
-    repository.
+    repository. Its Section 1 states the lower bound and Part II proves it;
+    Part I, an upper bound for R(k, k), is a separate formalization and is not
+    part of this submission.
   statements:
     - source: "Definition of R(k, k) (paper, Introduction)"
       lean: "DiagonalRamseyLower.R, DiagonalRamseyLower.R_isLeast"
@@ -178,7 +180,7 @@ alignment:
         (Ramsey's theorem), so the convention sInf of the empty set = 0 never
         applies. Solution.lean proves R k = Round2.R k, where Round2.R is defined
         with Nat.find in Round2/Graph.lean.
-    - source: "Theorem 2 of the paper: existence, uniqueness and location of xi"
+    - source: "Theorem 1.3 of the paper: existence, uniqueness and location of xi"
       lean: "DiagonalRamseyLower.xi_exists_unique, DiagonalRamseyLower.xi_bounds"
       module: "Challenge.lean"
       status: "proved"
@@ -188,7 +190,7 @@ alignment:
         and 0.42661715923689. The Challenge does not name xi as a constant; the
         statements that involve xi quantify over a zero of F in (0, 1), which is
         unique by xi_exists_unique.
-    - source: "Theorem 2 of the paper: the range 0 < x < xi"
+    - source: "Theorem 1.3 of the paper: the range 0 < x < xi"
       lean: "DiagonalRamseyLower.family_condition_iff"
       module: "Challenge.lean"
       status: "proved"
@@ -196,7 +198,7 @@ alignment:
         For x > 0, F(x) < 0 holds exactly when x < xi. The family theorems use the
         hypotheses 0 < x and F(x) < 0, which this theorem identifies with
         0 < x < xi.
-    - source: "Theorem 1 of the paper (fixed bound with log(17/40))"
+    - source: "Theorem 1.2 of the paper (fixed bound with log(17/40))"
       lean: "DiagonalRamseyLower.diagonal_ramsey_fixed_R, DiagonalRamseyLower.diagonal_ramsey_fixed"
       module: "Challenge.lean"
       status: "proved"
@@ -205,9 +207,9 @@ alignment:
         diagonal_ramsey_fixed: for all large k there is a simple graph G on
         Fin (floor N(17/40, k)) with G.CliqueFree k and (complement G).CliqueFree k,
         that is, a graph on floor N vertices with no clique and no independent set
-        of size k (the explicit-graph remark after Corollary 3 of the paper). Note
+        of size k (the remark after Corollary 1.4 of the paper). Note
         17/40 = 0.425 < xi.
-    - source: "Theorem 2 of the paper (the family)"
+    - source: "Theorem 1.3 of the paper (the family)"
       lean: "DiagonalRamseyLower.diagonal_ramsey_family_R, DiagonalRamseyLower.diagonal_ramsey_family"
       module: "Challenge.lean"
       status: "proved"
@@ -215,7 +217,7 @@ alignment:
         For every real x with 0 < x and F(x) < 0 (equivalently 0 < x < xi), the
         same two conclusions with log x in place of log(17/40). The threshold K
         depends on x and is not effective.
-    - source: "Corollary 3 of the paper (liminf bound)"
+    - source: "Corollary 1.4 of the paper (liminf bound)"
       lean: "DiagonalRamseyLower.diagonal_ramsey_liminf"
       module: "Challenge.lean"
       status: "proved"

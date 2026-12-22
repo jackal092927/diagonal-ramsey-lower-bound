@@ -28,7 +28,7 @@ The gain over Gu's constant is $1+\log\xi=0.14813\ldots$. The exponential base $
 
 ## Lean
 
-The library `Round2` has 126 modules, about 12,600 lines, for Lean 4.29.1 and Mathlib `v4.29.1`. `Round2.R k` is the least $n$ such that every `SimpleGraph (Fin n)` has a $k$-clique or an independent $k$-set, and `Round2.R_least` proves that it is the least.
+The library `Round2` has 126 modules, about 12,600 lines, for Lean 4.35.0 and Mathlib `v4.35.0` (commit `56a00585`). The first release, commit [`91eeeb1`](https://github.com/jackal092927/diagonal-ramsey-lower-bound/tree/91eeeb101b6b82967157bcff8e87a8c022c212d3), used Lean 4.29.1. The port to Lean 4.35.0 and its module system changes no statement. `Round2.R k` is the least $n$ such that every `SimpleGraph (Fin n)` has a $k$-clique or an independent $k$-set, and `Round2.R_least` proves that it is the least.
 
 Declaration | Statement
 --- | ---
@@ -40,19 +40,20 @@ Declaration | Statement
 
 Every declaration depends only on `propext`, `Classical.choice` and `Quot.sound`. There is no `sorry`, no added axiom and no `native_decide`. [PROOF_MAP.md](PROOF_MAP.md) maps the steps of the paper to the Lean files.
 
+[Challenge.lean](Challenge.lean) states nine conclusions using Mathlib definitions only, and [Solution.lean](Solution.lean) proves them from `Round2`. [comparator.json](comparator.json) names them for [Comparator](https://github.com/leanprover/comparator), and [formalization.yaml](formalization.yaml) describes the project for the [Palomar Registry](https://palomar-registry.org).
+
 ## Check it yourself
 
 With [elan](https://github.com/leanprover/elan) installed, run from the repository root:
 
 ```sh
 lake exe cache get
-lake build Round2
+lake build
 lake env lean CheckTargets.lean
 lake env lean Audit.lean
-lake env leanchecker -v --fresh Round2
 ```
 
-`CheckTargets.lean` restates the final conclusions in expanded form and checks each against the library. `Audit.lean` lists every axiom reachable from the project's declarations. The first build, on macOS arm64 on 22 December 2026, took about four minutes for the project after the mathlib cache. Its logs are in [audit](audit).
+`CheckTargets.lean` restates the final conclusions in expanded form and checks each against the library. `Audit.lean` lists every axiom reachable from the project's declarations. The workflow [palomar-preflight.yml](.github/workflows/palomar-preflight.yml) runs the Palomar Registry's mechanical checks: Comparator, and kernel replays by two independent checkers, nanoda and con-ron. The logs in [audit](audit) are from the first release, built and replayed twice with `leanchecker` on macOS arm64 on 22 December 2026.
 
 ## License
 
